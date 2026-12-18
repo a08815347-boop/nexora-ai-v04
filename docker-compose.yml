@@ -1,0 +1,9 @@
+services:
+  nexora:
+    build: .
+    ports: ["8000:8000"]
+    env_file: .env
+    volumes: ["./data:/srv/nexora/data"]
+    environment:
+      NEXORA_DB: /srv/nexora/data/nexora.db
+    restart: unless-stopped
