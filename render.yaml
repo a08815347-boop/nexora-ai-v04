@@ -4,13 +4,13 @@ services:
     runtime: python
     plan: free
     region: ohio
-    buildCommand: python -c "import zipfile; zipfile.ZipFile('NEXORA_AI_v0.4_RENDER.zip').extractall('.')" && pip install -r requirements.txt
+    buildCommand: python -c "import zipfile; zipfile.ZipFile('NEXORA_AI_v1.1_RENDER.zip').extractall('.')" && pip install -r requirements.txt && playwright install --with-deps chromium
     startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
       - key: GEMINI_MODEL
-        value: gemini-2.5-flash
+        value: gemini-3.5-flash-lite
       - key: GEMINI_API_KEY
         sync: false
