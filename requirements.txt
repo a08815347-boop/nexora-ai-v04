@@ -1,0 +1,7 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+httpx>=0.27,<1
+python-dotenv>=1,<2
+pydantic>=2.8,<3
+# Computer Mode (browser automation): install Chromium separately with playwright install chromium
+playwright>=1.48,<2
